@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bridgies Cakes and Foods</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f5f5f5;
+}
+
+.dark {
+    background: #121212;
+    color: white;
+}
+
+/* HERO */
+.hero {
+    height: 60vh;
+    background: url('jollof.jpg') no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero h1 {
+    color: white;
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+}
+
+/* MENU LIST */
+.menu {
+    padding: 20px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    background: white;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-item:hover {
+    transform: scale(1.02);
+    background: #ffe0b3;
+}
+
+.menu-item img {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.dark .menu-item {
+    background: #1e1e1e;
+}
+
+/* CART */
+.cart {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: black;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* BUTTON */
+.btn {
+    padding: 10px;
+    background: orange;
+    border: none;
+    color: white;
+    cursor: pointer;
+    margin: 10px;
+}
+
+/* FOOTER */
+.footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cart">
+    🛒 Cart: <span id="cart-count">0</span>
+</div>
+
+<button class="btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Bridgies Cakes and Foods</h1>
+</div>
+
+<!-- MENU LIST -->
+<div class="menu">
+    <h2>Click to Order</h2>
+
+    <!-- JOLLOF -->
+    <div class="menu-item" onclick="addToCart('Jollof Rice & Chicken')">
+        <img src="Jollof Rice.jfif" onerror="this.src='https://via.placeholder.com/80'">
+        <div>
+            <h3>Jollof Rice & Chicken</h3>
+            <p>₦2500</p>
+        </div>
+    </div>
+
+    <!-- EGUSI -->
+    <div class="menu-item" onclick="addToCart('Garri & Egusi Soup')">
+        <img src="Egusi Soup.jfif" onerror="this.src='https://via.placeholder.com/80'">
+        <div>
+            <h3>Garri & Egusi Soup</h3>
+            <p>₦2000</p>
+        </div>
+    </div>
+
+    <!-- POUNDED YAM -->
+    <div class="menu-item" onclick="addToCart('Pounded Yam & Vegetable Soup')">
+        <img src="Pounded Yam.jfif" onerror="this.src='https://via.placeholder.com/80'">
+        <div>
+            <h3>Pounded Yam & Vegetable Soup</h3>
+            <p>₦3000</p>
+        </div>
+    </div>
+
+    <!-- EXTRA FOODS -->
+    <div class="menu-item" onclick="addToCart('Fried Rice & Turkey')">
+        <img src="Fried Rice and Turkey.jfif">
+        <div>
+            <h3>Fried Rice & Turkey</h3>
+            <p>₦2800</p>
+        </div>
+    </div>
+
+    <div class="menu-item" onclick="addToCart('Beans & Plantain')">
+        <img src="Beans and Plantain.jfif">
+        <div>
+            <h3>Beans & Plantain</h3>
+            <p>₦1500</p>
+        </div>
+    </div>
+
+    <div class="menu-item" onclick="addToCart('Amala & Ewedu Soup')">
+        <img src="Amala & Ewedu Soup.jfif">
+        <div>
+            <h3>Amala & Ewedu Soup</h3>
+            <p>₦2200</p>
+        </div>
+    </div>
+
+    <div class="menu-item" onclick="addToCart('Pepper Soup')">
+        <img src="Pepper Soup.jfif">
+        <div>
+            <h3>Pepper Soup</h3>
+            <p>₦1800</p>
+        </div>
+    </div>
+
+    <div class="menu-item" onclick="addToCart('Moi Moi & Pap')">
+        <img src="Moi Moi & Fish.jfif">
+        <div>
+            <h3>Moi Moi & Fish</h3>
+            <p>₦1200</p>
+        </div>
+    </div>
+
+    <div class="menu-item" onclick="addToCart('Meat Pie & Soft Drink')">
+        <img src="Meat Pie & Drink.jfif">
+        <div>
+            <h3>Meat Pie & Drink</h3>
+            <p>₦1000</p>
+        </div>
+    </div>
+
+</div>
+    
+
+<!-- CHECKOUT -->
+<div class="menu">
+    <h2>Checkout</h2>
+    <button class="btn" onclick="payNow()">💳 Pay Now</button>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>© 2026 Bridgies Cakes and Foods</p>
+</div>
+
+<script>
+let count = 0;
+
+function addToCart(item) {
+    count++;
+    document.getElementById("cart-count").innerText = count;
+    alert(item + " added to cart!");
+}
+
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+}
+
+function payNow() {
+    alert("Payment successful! (Demo)");
+}
+</script>
+
+</body>
+</html>
